@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Background ===== */
+
+
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+   background:
+        radial-gradient(circle at top, rgba(255,255,255,0.5), transparent 60%),
+        linear-gradient(180deg, #c7e0ff, #7fb3ff, #4f93ff);
+        overflow: hidden;
+    /* background-image:
+        url("https://freesvg.org/storage/img/thumb/network-could-nicolas-cl-.png"),
+        linear-gradient(to bottom, #dbeafe, #93c5fd);
+
+    background-position: 15% 90%, top;
+    background-size: 520px, cover;
+    background-repeat: no-repeat; */
+
+    font-family: "Segoe UI", Tahoma, sans-serif;
+     transition: background 1s ease, color 1s ease;
+}
+
+
+    /* night theme */
+body.night{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at top, rgba(135, 134, 134, 0.5), transparent 60%),
+        linear-gradient(180deg, #353636, #7fb3ff, #686a6d);
+        overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+.cloud{
+position: absolute;
+/* left:250px; */
+opacity: 0.6;
+z-index: -1;
+ top: 230px;
+    left: 300px;
+    animation:cloudMove 30s ease-in-out infinite alternate;
+}
+.cloud img{
+     filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15));
+}
+@keyframes cloudMove {
+   from { transform: translateX(0) scale(1); }
+    to   { transform: translateX(50px) scale(1.03); }
+}
+.cloud1 { animation: cloudMove 35s ease-in-out infinite alternate; }
+.cloud2 { animation: cloudMove 28s ease-in-out infinite alternate; }
+.cloud3 { animation: cloudMove 40s ease-in-out infinite alternate; }
+
+.cloud1{
+    position: absolute;
+    opacity: 0.6;
+    z-index: -1;
+    top:80px;
+    right:300px;
+
+}
+.cloud1 img{
+     filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15));
+}
+.cloud2{
+    position: absolute;
+    opacity: 0.6;
+    z-index: -1;
+    top:170px;
+    right:300px;
+    /* animation:cloudMove 30s ease-in-out infinite alternate; */
+
+}
+.cloud2 img{
+     filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15));
+}
+.cloud3{
+    position: absolute;
+    opacity: 0.6;
+    z-index: -1;
+    top:120px;
+    right:180px;
+    /* animation:cloudMove 30s ease-in-out infinite alternate; */
+
+}
+.cloud3 img{
+     filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15));
+}
+
+/* ===== Search Bar ===== */
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 18px;
+    margin-bottom: 20px;
+
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-radius: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+#text {
+    width: 260px;
+    padding: 6px 10px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 16px;
+    color: #0f172a;
+}
+
+#text::placeholder {
+    color: #475569;
+}
+
+#icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.fa-solid {
+    font-size: 18px;
+    color: #0f172a;
+}
+
+/* ===== City Name ===== */
+#cityname {
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* ===== Glass Card ===== */
+.images {
+    display: flex;
+    gap: 25px;
+    padding: 35px 40px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.35),
+        rgba(255,255,255,0.15)
+    );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.5);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.25),
+        inset 0 1px 1px rgba(255,255,255,0.6);
+}
+
+/* ===== Weather Items ===== */
+.images > div {
+    text-align: center;
+    min-width: 140px;
+}
+
+.images img {
+    width: 70px;
+    margin: 10px 0;
+}
+
+.images h1 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #334155;
+    text-transform: uppercase;
+}
+
+.images p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.images img {
+    width: 70px;
+    margin: 10px 0;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+
+/* ===== Smooth Touches ===== */
+.search,
+.images {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search:hover,
+.images:hover {
+    transform: translateY(-2px);
+}
+
+.sun img {
+    position: absolute;
+    top: 150px;
+    left: 300px;
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+    opacity: 0.9;
+    z-index: -1;
+    animation: animi 3s infinite;
+     filter: drop-shadow(0 0 30px rgba(255, 200, 50, 0.7))
+            drop-shadow(0 0 60px rgba(255, 180, 0, 0.4));
+}
+@keyframes animi{
+   0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+}
+
+
+#box1, #box2, #box3 {
+   border-radius: 18px;
+    padding: 22px;
+    background: rgba(255,255,255,0.15);
+
+    transition:
+        transform 0.4s cubic-bezier(.4,0,.2,1),
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+}
+#box1:hover, #box2:hover, #box3:hover {
+   transform: translateY(-12px) scale(1.06);
+    background: rgba(255,255,255,0.3);
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.35),
+        inset 0 1px 1px rgba(255,255,255,0.6);
+
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* *{
+    margin:0px;
+    padding:0px
+}
+body{
+    
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* 🌤️ Sky + ☁️ Clouds layered 
+    background-image:
+        url("https://freesvg.org/storage/img/thumb/network-could-nicolas-cl-.png"),
+        linear-gradient(to bottom, #dbeafe, #93c5fd);
+
+    /* ☁️ Cloud positioning (slightly offset) 
+    background-position: 70% 20%, center;
+
+    /* ☁️ Cloud size + gradient fill 
+    background-size: 500px, cover;
+
+    background-repeat: no-repeat;
+
+    margin: 0;
+
+    
+}
+.search{
+    align-items: center;
+    border:2px solid whitesmoke;
+    border-radius: 20px;
+    margin: 50px 50px;
+    display: inline-block;
+    gap:20px;
+    padding: 10px 10px;
+    background:transparent ;
+    
+}
+input{
+    background: none;
+    border: none;
+
+}
+input:hover{
+    background:none;
+    color: rgb(129, 127, 127);
+}
+#text{
+    padding:5px 5px;
+    width:300px
+}
+.fa-solid{
+    padding: 5px 5px;
+    cursor: pointer;
+}
+.images{
+   display: flex;
+    gap: 20px;
+    padding: 30px;
+
+    /* Glass effect 
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+.images img{
+    border-radius: 20px;
+
+}
+h1{
+    text-align: center;
+}
+p{
+    color:black
+} */
